@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"sort"
+	"strings"
 )
 
 // Backup uses Unix seconds. A candidate is only a proposal for manual review.
@@ -27,7 +28,7 @@ func Candidates(backups []Backup, keep int, before int64) ([]string, error) {
 	count := map[string]int{}
 	var result []string
 	for _, s := range items {
-		if seen[s.ID] || s.ID == "" || s.Disk == "" {
+		if seen[s.ID] || strings.TrimSpace(s.ID) == "" || strings.TrimSpace(s.Disk) == "" || s.Created < 0 {
 			return nil, fmt.Errorf("ambiguous backup")
 		}
 		seen[s.ID] = true

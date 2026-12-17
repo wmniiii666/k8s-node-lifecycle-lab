@@ -70,6 +70,11 @@ docker run --rm --read-only k8s-node-lifecycle-lab
 - 真正执行应调用 [Eviction API](https://kubernetes.io/docs/concepts/scheduling-eviction/api-eviction/)，由 API Server 重新判断 PDB，收到 429 后重新取快照。此工具没有集群客户端和删除权限。
 - [磁盘快照保留策略](retention.go) 是独立的只读工具函数。按磁盘和时间保留最新 N 份，跳过固定保护与窗口内的快照。运行 `go test -run TestRetention -v` 检查边界。它不参与排空准入，不接入云厂商。
 
+
+## 边界复测
+
+快照标识或磁盘标识为空白、时间戳为负数时拒绝生成候选。等于截止时间的快照仍保留，排序操作不修改调用方的原始顺序。
+
 ## 权利说明
 
 © 2026 wmniiii666。保留所有权利。依赖项遵循各自的许可条款。
