@@ -1,0 +1,24 @@
+goos: windows
+goarch: amd64
+pkg: github.com/wmniiii666/k8s-node-lifecycle-lab
+cpu: 12th Gen Intel(R) Core(TM) i5-12500H
+BenchmarkPlanner/scan/20-16         	   14940	     24351 ns/op	    6740 B/op	     170 allocs/op
+BenchmarkPlanner/scan/20-16         	   14614	     24101 ns/op	    6761 B/op	     170 allocs/op
+BenchmarkPlanner/scan/20-16         	   15159	     23456 ns/op	    6763 B/op	     170 allocs/op
+BenchmarkPlanner/indexed/20-16      	   12564	     28544 ns/op	    9023 B/op	     171 allocs/op
+BenchmarkPlanner/indexed/20-16      	   12210	     29992 ns/op	    9010 B/op	     171 allocs/op
+BenchmarkPlanner/indexed/20-16      	   12456	     28980 ns/op	    9054 B/op	     171 allocs/op
+BenchmarkPlanner/scan/200-16        	     930	    398592 ns/op	   67304 B/op	    1619 allocs/op
+BenchmarkPlanner/scan/200-16        	     868	    404148 ns/op	   67226 B/op	    1619 allocs/op
+BenchmarkPlanner/scan/200-16        	     919	    398445 ns/op	   66993 B/op	    1619 allocs/op
+BenchmarkPlanner/indexed/200-16     	    1232	    305825 ns/op	   92249 B/op	    1542 allocs/op
+BenchmarkPlanner/indexed/200-16     	    1228	    309240 ns/op	   92076 B/op	    1542 allocs/op
+BenchmarkPlanner/indexed/200-16     	    1153	    315754 ns/op	   91643 B/op	    1542 allocs/op
+BenchmarkPlanner/scan/2000-16       	      15	  20873673 ns/op	  728659 B/op	   16034 allocs/op
+BenchmarkPlanner/scan/2000-16       	      15	  22306773 ns/op	  733443 B/op	   16034 allocs/op
+BenchmarkPlanner/scan/2000-16       	      14	  22190636 ns/op	  729420 B/op	   16034 allocs/op
+BenchmarkPlanner/indexed/2000-16    	     100	   3126764 ns/op	 1140001 B/op	   15086 allocs/op
+BenchmarkPlanner/indexed/2000-16    	     121	   3057283 ns/op	 1139878 B/op	   15086 allocs/op
+BenchmarkPlanner/indexed/2000-16    	     100	   3078406 ns/op	 1136298 B/op	   15086 allocs/op
+PASS
+ok  	github.com/wmniiii666/k8s-node-lifecycle-lab	8.189s

@@ -1,0 +1,21 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-go@v5
+      with:
+        go-version: "1.26.x"
+    - run: go mod verify
+    - run: go vet ./...
+    - run: go test -cover -count=1 ./...
+    - run: go run .
+    - run: docker build -t lab:ci .
+    - run: docker run --rm --read-only lab:ci

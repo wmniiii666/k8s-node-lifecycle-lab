@@ -1,0 +1,77 @@
+{
+  "node": {
+    "metadata": {
+      "name": "gpu-lab-1",
+      "resourceVersion": "102"
+    },
+    "spec": {
+      "unschedulable": true
+    }
+  },
+  "pods": [
+    {
+      "metadata": {
+        "namespace": "demo",
+        "name": "alpha",
+        "labels": {
+          "app": "api"
+        },
+        "ownerReferences": [
+          {
+            "kind": "ReplicaSet",
+            "name": "api",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "nodeName": "gpu-lab-1"
+      },
+      "status": {
+        "phase": "Running"
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "demo",
+        "name": "beta",
+        "labels": {
+          "app": "api"
+        },
+        "ownerReferences": [
+          {
+            "kind": "ReplicaSet",
+            "name": "api",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "nodeName": "gpu-lab-1"
+      },
+      "status": {
+        "phase": "Running"
+      }
+    }
+  ],
+  "budgets": [
+    {
+      "metadata": {
+        "namespace": "demo",
+        "name": "api",
+        "generation": 3
+      },
+      "spec": {
+        "selector": {
+          "matchLabels": {
+            "app": "api"
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 3,
+        "disruptionsAllowed": 1
+      }
+    }
+  ]
+}
